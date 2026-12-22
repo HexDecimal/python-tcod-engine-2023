@@ -22,7 +22,7 @@ jobs:
           - os: windows-2022
             platform-name: windows.x64
             architecture: x64
-          - os: macos-12
+          - os: macos-15-intel
             platform-name: macos.x64
           - os: ubuntu-22.04
             platform-name: linux.x64
@@ -70,7 +70,7 @@ jobs:
           Compress-Archive dist/*/ ${{ env.archive-name }}.zip
       # Upload archives as artifacts, these can be downloaded from the GitHub actions page.
       - name: "Upload Artifact"
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
           name: build-${{ matrix.platform-name }}
           path: ${{ env.archive-name }}.*
@@ -97,7 +97,7 @@ jobs:
       matrix:
         platform-name: [windows.x64, macos.x64, linux.x64]
     steps:
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@v7
         with:
           name: build-${{ matrix.platform-name }}
       - name: Unzip Archive
